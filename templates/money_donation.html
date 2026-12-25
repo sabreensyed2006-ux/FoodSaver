@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donate to FoodSaver</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(39, 169, 111, 0.20), transparent 22rem),
+        radial-gradient(circle at 88% 82%, rgba(255, 159, 67, 0.24), transparent 20rem),
+        linear-gradient(135deg, #eff9f2 0%, #fffaf2 100%);
+      color: #21372b;
+      font-family: "Segoe UI", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(2px);
+    }
+
+    body::before {
+      left: -75px;
+      top: 12%;
+      background: rgba(39, 169, 111, 0.12);
+    }
+
+    body::after {
+      right: -70px;
+      bottom: 8%;
+      background: rgba(255, 159, 67, 0.16);
+    }
+
+    .donation-card {
+      width: 100%;
+      max-width: 450px;
+      padding: 38px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(39, 169, 111, 0.16);
+      border-radius: 24px;
+      box-shadow: 0 24px 65px rgba(18, 55, 42, 0.16);
+      backdrop-filter: blur(14px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .donation-card::before {
+      content: "♥";
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      margin: -68px auto 20px;
+      border: 7px solid white;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffad55, #ff7f32);
+      color: white;
+      font-size: 25px;
+      box-shadow: 0 12px 28px rgba(255, 127, 50, 0.28);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      color: #12372a;
+      font-size: 32px;
+      letter-spacing: -1.5px;
+      text-align: center;
+    }
+
+    .intro {
+      color: #52665a;
+      line-height: 1.5;
+      margin: 0 0 24px;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .amount-wrap {
+      position: relative;
+    }
+
+    .amount-wrap span {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #18794e;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    input {
+      border: 1.5px solid #d2e2d7;
+      background: #fbfdfb;
+      color: #21372b;
+      padding-left: 38px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #27a96f;
+      box-shadow: 0 0 0 4px rgba(39, 169, 111, 0.12);
+    }
+
+    .quick-amounts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 4px;
+    }
+
+    .quick-amounts button {
+      margin: 0;
+      padding: 9px 6px;
+      border: 1px solid #d8e8de;
+      background: #f4faf6;
+      color: #18794e;
+      font-size: 14px;
+    }
+
+    .quick-amounts button:hover,
+    .quick-amounts button.active {
+      border-color: #27a96f;
+      background: #e8f7ed;
+      transform: none;
+    }
+
+    button {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #27a96f, #18794e);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(24, 121, 78, 0.20);
+      transition: 180ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(24, 121, 78, 0.26);
+    }
+    button:disabled {
+      opacity: 0.7;
+      cursor: wait;
+      transform: none;
+    }
+
+    #message {
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 21px;
+      text-align: center;
+      color: #18794e;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #237a45;
+      margin-top: 12px;
+      width: 100%;
+      text-align: center;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    @media (max-width: 480px) {
+      .donation-card { padding: 30px 22px; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="donation-card">
+    <h1>Donate to FoodSaver</h1>
+    <p class="intro">Your donation helps support food redistribution.</p>
+
+    <label for="amount">Amount in rupees (₹)</label>
+    <div class="amount-wrap">
+      <span>₹</span>
+      <input id="amount" type="number" min="1" max="10000"
+             step="1" value="100" required>
+    </div>
+
+    <div class="quick-amounts" aria-label="Quick donation amounts">
+      <button type="button" data-amount="100" class="active">₹100</button>
+      <button type="button" data-amount="500">₹500</button>
+      <button type="button" data-amount="1000">₹1,000</button>
+    </div>
+
+    <button id="pay" type="button">Donate & Make a Difference</button>
+    <p id="message" role="status"></p>
+    <a class="back-link" href="/">← Back to home</a>
+  </main>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    const csrf = {{ session["donation_csrf"] | tojson }};
+    const message = document.getElementById("message");
+    const pay = document.getElementById("pay");
+    const amount = document.getElementById("amount");
+    const quickAmounts = document.querySelectorAll("[data-amount]");
+
+    quickAmounts.forEach((button) => {
+      button.onclick = () => {
+        amount.value = button.dataset.amount;
+        quickAmounts.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+      };
+    });
+
+    amount.oninput = () => {
+      quickAmounts.forEach((item) => {
+        item.classList.toggle("active", item.dataset.amount === amount.value);
+      });
+    };
+
+    async function post(url, data) {
+      const r = await fetch(url, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({...data, csrf})
+      });
+      if (!r.ok) throw new Error("Request failed");
+      return r.json();
+    }
+
+    pay.onclick = async () => {
+      if (!amount.reportValidity()) return;
+      pay.disabled = true;
+      message.textContent = "Opening checkout...";
+
+      try {
+        const order = await post("/money-donation/order", {
+          rupees: Number(amount.value)
+        });
+
+        const checkout = new Razorpay({
+          key: order.key,
+          order_id: order.order_id,
+          amount: order.amount,
+          currency: "INR",
+          name: "FoodSaver",
+          handler: async (result) => {
+            try {
+              await post("/money-donation/verify", result);
+              message.textContent = "Donation recorded!";
+            } catch {
+              message.textContent =
+                "Payment not confirmed. Check the dashboard.";
+            }
+          },
+          modal: {
+            ondismiss: () => {
+              message.textContent = "Checkout closed.";
+            }
+          }
+        });
+
+        checkout.open();
+        message.textContent = "";
+      } catch {
+        message.textContent = "Could not start checkout.";
+      } finally {
+        pay.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>

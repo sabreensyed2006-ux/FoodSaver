@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NGO Dashboard - FoodSaver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h2>FoodSaver</h2>
+    <nav>
+        <a href="/ngo">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="dashboard">
+    <h1>Welcome, {{ session['name'] }}!</h1>
+    <p>Find surplus food and help people in need.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <h2 class="section-title">Available Food Donations</h2>
+
+    <div class="food-grid">
+        {% for d in donations %}
+        <div class="food-card">
+            <h3>{{ d.food_name }}</h3>
+            <p><b>Donor:</b> {{ d.donor_name }}</p>
+            <p><b>Quantity:</b> {{ d.quantity }} Meals</p>
+            <p><b>Type:</b> {{ d.food_type }}</p>
+            <p><b>Location:</b> {{ d.location }}</p>
+            <p><b>Contact:</b> {{ d.contact }}</p>
+            <p><b>Available until:</b> {{ d.available_until }}</p>
+
+            <form method="POST" action="/ngo">
+                <input type="hidden" name="donation_id"
+                       value="{{ d.id }}">
+                <button type="submit">Request Food</button>
+            </form>
+        </div>
+        {% else %}
+        <p>No available food donations right now.</p>
+        {% endfor %}
+    </div>
+
+    <h2 class="section-title">My Food Requests</h2>
+
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Food Name</th>
+                <th>Quantity</th>
+                <th>Request Status</th>
+            </tr>
+
+            {% for r in my_requests %}
+            <tr>
+                <td>{{ r.food_name }}</td>
+                <td>{{ r.quantity }}</td>
+                <td>{{ r.status }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3">No requests submitted yet.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+<footer>FoodSaver - Save Food, Save Lives</footer>
+
+</body>
+</html>

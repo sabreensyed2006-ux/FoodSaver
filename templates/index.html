@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodSaver - Save Food Save Lives</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h2>FoodSaver</h2>
+    <nav>
+        <a href="/">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="/login">Login</a>
+        <a href="/register" class="nav-btn">Register</a>
+        <a href="/money-donation">Donate Money</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-copy">
+        <h1>Save Food,<br><span>Save Lives!</span></h1>
+        <p>Share extra food with people who need it.
+           Together, let's reduce food waste.</p>
+        <a href="/register" class="btn">Get Started</a>
+    </div>
+    <img class="hero-image"
+         src="{{ url_for('static', filename='hero-food.jpg') }}"
+         alt="Volunteers distributing food to people in need">
+</section>
+
+<section class="section" id="about">
+    <h2>About FoodSaver</h2>
+    <p>
+        FoodSaver connects restaurants, food donors, NGOs
+        and volunteers to reduce food wastage and help
+        needy people through food donations.
+    </p>
+</section>
+
+<section class="section highlight">
+    <h2>Be a Food Donor</h2>
+    <p>Don't waste extra food. Share it with someone in need.</p>
+    <a href="/register" class="btn">Donate Food</a>
+</section>
+
+<section class="section" id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: foodsaver@gmail.com</p>
+    <p>Save Food. Share Happiness.</p>
+</section>
+
+<footer>
+    <p>© 2026 FoodSaver | Food Waste Management System</p>
+</footer>
+
+</body>
+</html>

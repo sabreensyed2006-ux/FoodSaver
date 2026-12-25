@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - FoodSaver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="auth-container">
+    <h1>Welcome Back!</h1>
+    <p>Login to FoodSaver</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="/login">
+        <input type="email" name="email"
+               placeholder="Email Address" required>
+
+        <input type="password" name="password"
+               placeholder="Password" required>
+
+        <button type="submit">Login</button>
+    </form>
+<p>
+    <a href="/forgot-password">Forgot Password?</a>
+</p>
+    <p>Don't have an account?
+       <a href="/register">Register Here</a>
+    </p>
+
+    <a href="/">Back to Home</a>
+</div>
+
+</body>
+</html>

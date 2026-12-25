@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donor Dashboard - FoodSaver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h2>FoodSaver</h2>
+    <nav>
+        <a href="/donor">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="dashboard">
+    <h1>Welcome, {{ session['name'] }}!</h1>
+    <p>Share your surplus food with people in need.</p>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h2>{{ total }}</h2>
+            <p>Total Donations</p>
+        </div>
+        <div class="stat-card">
+            <h2>{{ available }}</h2>
+            <p>Available Donations</p>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="form-card">
+        <h2>Add Food Donation</h2>
+
+        <form method="POST" action="/donor">
+
+            <label>Food Name</label>
+            <input type="text" name="food_name"
+                   placeholder="Example: Vegetable Rice" required>
+
+            <label>Quantity (Number of meals)</label>
+            <input type="number" name="quantity"
+                   min="1" required>
+
+            <label>Food Type</label>
+            <select name="food_type" required>
+                <option value="">Select Food Type</option>
+                <option value="Veg">Veg</option>
+                <option value="Non-Veg">Non-Veg</option>
+            </select>
+
+            <label>Location</label>
+            <input type="text" name="location"
+                   placeholder="Enter location" required>
+
+            <label>Available Until</label>
+            <input type="datetime-local" name="available_until"
+                   required>
+
+            <label>Contact Number</label>
+            <input type="tel" name="contact"
+                   placeholder="Enter contact number"
+                   pattern="[0-9]{10}" required>
+
+            <button type="submit">Submit Donation</button>
+        </form>
+    </div>
+
+    <h2 class="section-title">My Donation History</h2>
+
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Food</th>
+                <th>Quantity</th>
+                <th>Type</th>
+                <th>Available Until</th>
+                <th>Status</th>
+            </tr>
+
+            {% for d in donations %}
+            <tr>
+                <td>{{ d.food_name }}</td>
+                <td>{{ d.quantity }}</td>
+                <td>{{ d.food_type }}</td>
+                <td>{{ d.available_until }}</td>
+                <td>{{ d.status }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No donations added yet.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+<footer>FoodSaver - Save Food, Save Lives</footer>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Volunteer Dashboard - FoodSaver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h2>FoodSaver</h2>
+    <nav>
+        <a href="/volunteer">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="dashboard">
+    <h1>Welcome, {{ session['name'] }}!</h1>
+    <p>Help us collect and distribute food safely.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <h2 class="section-title">Food Pickup Tasks</h2>
+
+    <div class="food-grid">
+        {% for task in tasks %}
+        <div class="food-card">
+            <h3>{{ task.food_name }}</h3>
+            <p><b>Donor:</b> {{ task.donor_name }}</p>
+            <p><b>NGO:</b> {{ task.ngo_name }}</p>
+            <p><b>Quantity:</b> {{ task.quantity }} Meals</p>
+            <p><b>Location:</b> {{ task.location }}</p>
+            <p><b>Contact:</b> {{ task.contact }}</p>
+            <p><b>Available until:</b> {{ task.available_until }}</p>
+            <p><b>Status:</b> {{ task.status }}</p>
+
+            {% if task.status == 'Pending' %}
+            <form method="POST" action="/volunteer">
+                <input type="hidden" name="request_id"
+                       value="{{ task.request_id }}">
+                <input type="hidden" name="action" value="accept">
+                <button type="submit">Accept Pickup</button>
+            </form>
+
+            {% elif task.status == 'Accepted' %}
+            <form method="POST" action="/volunteer">
+                <input type="hidden" name="request_id"
+                       value="{{ task.request_id }}">
+                <input type="hidden" name="action" value="complete">
+                <button type="submit">Mark as Delivered</button>
+            </form>
+
+            {% else %}
+            <p class="success-text">Delivery Completed!</p>
+            {% endif %}
+        </div>
+        {% else %}
+        <p>No pickup tasks available.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<footer>FoodSaver - Save Food, Save Lives</footer>
+
+</body>
+</html>
